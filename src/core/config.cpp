@@ -437,8 +437,17 @@ void BruceConfig::fromFile(bool checkFS) {
         log_e("Fail to load qrCodes");
     }
 
+    const bool migrateLegacyDefaultPalette =
+        themePath.isEmpty() && priColor == 0xA80F && secColor == 0xCB76 && bgColor == 0x0000;
+    if (migrateLegacyDefaultPalette) {
+        priColor = DEFAULT_PRICOLOR;
+        secColor = DEFAULT_SECCOLOR;
+        bgColor = DEFAULT_BGCOLOR;
+        mainMenuStyle = MAIN_MENU_GRID;
+    }
+
     validateConfig();
-    if (count > 0) saveFile();
+    if (count > 0 || migrateLegacyDefaultPalette) saveFile();
 
     log_i("Using config from file");
 }

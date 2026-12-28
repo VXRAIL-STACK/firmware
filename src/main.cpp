@@ -493,8 +493,9 @@ void setup() {
     tft.setRotation(bruceConfigPins.rotation);
     tft.fillScreen(TFT_BLACK);
     // bruceConfig is not read yet.. just to show something on screen due to long boot time
-    tft.setTextColor(TFT_PURPLE, TFT_BLACK);
-    tft.drawCentreString("Booting", tft.width() / 2, tft.height() / 2, 1);
+    tft.setTextColor(TFT_WHITE, TFT_BLACK);
+    tft.drawCentreString("ZXRO", tft.width() / 2, tft.height() / 2 - 4, 1);
+    tft.drawFastHLine(tft.width() / 2 - 20, tft.height() / 2 + 12, 40, 0x7BEF);
     RAM_LOG("first-display-elem"); // first element drawn on screen
 
     _pre_storage_gpio();

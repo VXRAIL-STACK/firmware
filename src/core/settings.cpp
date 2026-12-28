@@ -1827,13 +1827,13 @@ void setTheme() {
     FS *fs = &LittleFS;
     options = {
         {"Little FS", [&]() { fs = &LittleFS; }},
-        {"Default",
+        {"Obsidian",
          [&]() {
              bruceConfig.removeTheme();
              bruceConfig.themePath = "";
              bruceConfig.theme.fs = 0;
              bruceConfig.secColor = DEFAULT_SECCOLOR;
-             bruceConfig.bgColor = TFT_BLACK;
+             bruceConfig.bgColor = DEFAULT_BGCOLOR;
              bruceConfig.setUiColor(DEFAULT_PRICOLOR);
 #ifdef HAS_RGB_LED
              bruceConfig.ledBright = 50;
